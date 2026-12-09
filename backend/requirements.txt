@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+sqlalchemy
+python-jose[cryptography]
+python-multipart
+pydantic
+pydantic-settings
+aiofiles
+httpx
+Pillow
+python-dotenv
+bcrypt
