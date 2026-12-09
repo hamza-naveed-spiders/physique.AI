@@ -1,13 +1,10 @@
 services:
   - type: web
     name: physique-ai
-    env: python
-    buildCommand: |
-      pip install -r backend/requirements.txt
-      cd frontend && npm install && npm run build
-    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
     envVars:
       - key: SECRET_KEY
         generateValue: true
-      - key: GEMINI_API_KEY
-        sync: false
