@@ -16,6 +16,7 @@ dependencies = [
     "python-dotenv",
     "bcrypt",
     "psycopg2-binary",
+    "psycopg[binary]",
 ]
 
 [tool.vercel]
