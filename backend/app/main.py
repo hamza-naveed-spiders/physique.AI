@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from sqlalchemy import text
 
 from app.config import settings
 from app.database import engine, Base, SessionLocal
@@ -53,7 +54,16 @@ app.add_middleware(
 
 @app.on_event("startup")
 def on_startup():
-    Base.metadata.create_all(bind=engine)
+    # Multiple Vercel instances can start at once. Serialize schema creation
+    # so PostgreSQL does not receive concurrent CREATE TABLE statements.
+    with engine.begin() as connection:
+        if engine.dialect.name == "postgresql":
+            connection.execute(
+                text("SELECT pg_advisory_xact_lock(:lock_id)"),
+                {"lock_id": 8675309},
+            )
+        Base.metadata.create_all(bind=connection)
+
     db = SessionLocal()
     try:
         if settings.SEED_DEMO_DATA:
