@@ -7,6 +7,7 @@ __pycache__/
 *.sqlite3
 backend/.env
 .env
+.env.local
 backend/uploads/
 
 # Node / Frontend
@@ -25,9 +26,11 @@ frontend/.env.production.local
 /cloudflared.error.log
 backend/uvicorn.log
 backend/uvicorn.error.log
+.vercel/
 
 # OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
