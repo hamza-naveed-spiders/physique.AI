@@ -1,7 +1,24 @@
 import axios from 'axios';
 
+const configuredApiBaseUrl = import.meta.env.VITE_API_URL?.trim();
+
+if (import.meta.env.MODE === 'mobile' && !configuredApiBaseUrl) {
+  throw new Error('Set VITE_API_URL in frontend/.env.mobile before building the mobile app.');
+}
+
+const apiBaseUrl = configuredApiBaseUrl || '/api';
+const backendOrigin = configuredApiBaseUrl ? new URL(configuredApiBaseUrl).origin : '';
+
+export const assetUrl = (path) => {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+
+  const normalizedPath = `/${String(path).replace(/^\/+/, '')}`;
+  return backendOrigin ? `${backendOrigin}${normalizedPath}` : normalizedPath;
+};
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: apiBaseUrl,
   headers: {
     'Content-Type': 'application/json',
   },

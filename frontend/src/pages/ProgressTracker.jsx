@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../services/api';
+import api, { assetUrl } from '../services/api';
 import toast from 'react-hot-toast';
 import {
   ResponsiveContainer,
@@ -498,7 +498,7 @@ const ProgressTracker = () => {
           {photoEntries.length === 1 ? (
             <div className="max-w-xs bg-[#0A0A0A] border border-[#262626] rounded-xl p-3">
               <img
-                src={`/${photoEntries[0].photo_path.replace(/^\/+/, '')}`}
+                src={assetUrl(photoEntries[0].photo_path)}
                 alt="Progress"
                 className="w-full h-64 object-contain rounded-lg"
               />
@@ -530,7 +530,7 @@ const ProgressTracker = () => {
                       </select>
                     </div>
                     <img
-                      src={`/${entry.photo_path.replace(/^\/+/, '')}`}
+                      src={assetUrl(entry.photo_path)}
                       alt={slot.label}
                       className="w-full h-72 object-contain rounded-lg bg-black"
                     />

@@ -14,6 +14,9 @@ frontend/node_modules/
 node_modules/
 frontend/dist/
 dist/
+frontend/.env.mobile
+frontend/.env.mobile.local
+frontend/.env.production.local
 .vite/
 
 # OS / Editor

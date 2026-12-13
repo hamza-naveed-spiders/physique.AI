@@ -66,6 +66,17 @@ npm run dev
 
 Frontend runs at `http://localhost:5173`.
 
+## Android and iOS Apps
+
+The mobile projects use Capacitor and reuse the React frontend with the existing FastAPI backend.
+
+1. Install Node.js 22 or newer. Android builds also need Android Studio and an Android SDK. Building or signing the iOS app requires macOS and Xcode.
+2. Deploy the backend and copy `frontend/.env.mobile.example` to `frontend/.env.mobile`. Set `VITE_API_URL` to the HTTPS backend API URL ending in `/api` (for example, `https://your-service.onrender.com/api`). The `.env.mobile` file is ignored by Git.
+3. From `frontend`, run `npm install` and then `npm run mobile:build` to build the web bundle and sync it into the native projects.
+4. Run `npm run mobile:android` to open Android Studio. On a Mac, run `npm run mobile:ios` to open the Xcode project.
+
+The Android and iOS platform folders are generated with Capacitor. If you need to recreate one, run `npx cap add android` or `npx cap add ios` from `frontend` after installing dependencies.
+
 ## Demo Account
 
 A seeded demo account is created automatically on backend startup:
