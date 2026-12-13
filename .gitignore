@@ -19,6 +19,13 @@ frontend/.env.mobile.local
 frontend/.env.production.local
 .vite/
 
+# Temporary local public preview
+/cloudflared.exe
+/cloudflared.log
+/cloudflared.error.log
+backend/uvicorn.log
+backend/uvicorn.error.log
+
 # OS / Editor
 .DS_Store
 Thumbs.db

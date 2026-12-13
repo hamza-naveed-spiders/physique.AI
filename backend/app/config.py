@@ -1,5 +1,6 @@
 from pydantic_settings import BaseSettings
 from typing import Optional
+import os
 
 
 class Settings(BaseSettings):
@@ -8,7 +9,8 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     GEMINI_API_KEY: Optional[str] = None
     DATABASE_URL: str = "sqlite:///./physique_ai.db"
-    UPLOAD_DIR: str = "./uploads"
+    UPLOAD_DIR: str = "/tmp/physique-ai-uploads" if os.getenv("VERCEL") == "1" else "./uploads"
+    SEED_DEMO_DATA: bool = True
 
     class Config:
         env_file = ".env"
